@@ -77,7 +77,10 @@ export const withLocalPersistence = <T extends DataProvider>(
         return value;
       }
       return (...args: unknown[]) => {
-        const result = value.apply(target, args);
+        const result = (value as (...a: unknown[]) => unknown).apply(
+          target,
+          args,
+        );
         if (result instanceof Promise) {
           return result.then((response: unknown) => {
             scheduleSave();
