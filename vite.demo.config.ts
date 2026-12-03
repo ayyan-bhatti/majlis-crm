@@ -36,9 +36,21 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         keepNames: true,
+        // Split vendors into separately cached chunks that download in parallel.
+        advancedChunks: {
+          groups: [
+            {
+              name: "react",
+              test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/,
+            },
+            { name: "charts", test: /node_modules[\\/](@nivo|d3-)/ },
+            { name: "faker", test: /node_modules[\\/]faker[\\/]/ },
+            { name: "vendor", test: /node_modules/ },
+          ],
+        },
       },
     },
-    sourcemap: true,
+    sourcemap: false,
   },
   resolve: {
     preserveSymlinks: true,

@@ -6,7 +6,7 @@ import type { Db } from "./dataGenerator/types";
  * Keeps the in-browser database in localStorage, so the CRM works without a
  * backend and records survive a page reload.
  */
-const STORAGE_KEY = "majlis-crm-db-v1";
+const STORAGE_KEY = "majlis-crm-db-v2";
 const SAVE_DELAY_MS = 400;
 const ALL_RECORDS = 1_000_000;
 

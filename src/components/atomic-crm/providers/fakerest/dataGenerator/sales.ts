@@ -25,11 +25,11 @@ export const generateSales = (_: Db): Sale[] => {
     {
       id: 0,
       user_id: "0",
-      first_name: "Jane",
-      last_name: "Doe",
-      email: "janedoe@atomic.dev",
+      first_name: "Ayyan",
+      last_name: "Bhatti",
+      email: "ayyan@crm.system",
       secondary_emails: [],
-      password: "demo",
+      password: "crm@123",
       administrator: true,
       disabled: false,
       avatar: {

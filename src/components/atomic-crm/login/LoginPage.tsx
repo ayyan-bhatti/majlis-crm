@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Form, required, useLogin, useNotify, useTranslate } from "ra-core";
 import type { SubmitHandler, FieldValues } from "react-hook-form";
-import { Link, useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { TextInput } from "@/components/admin/text-input";
 import { Notification } from "@/components/admin/notification";
@@ -92,7 +92,21 @@ export const LoginPage = (props: { redirectTo?: string }) => {
     <div className="min-h-screen flex">
       <div className="relative grid w-full lg:grid-cols-2">
         <div className="relative hidden h-full flex-col bg-muted p-10 text-white dark:border-r lg:flex">
-          <div className="absolute inset-0 bg-zinc-900" />
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage:
+                "linear-gradient(to top, rgba(20,33,61,0.92), rgba(20,33,61,0.35)), url(https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1400&q=70&auto=format&fit=crop)",
+            }}
+          />
+          <div className="relative z-20 mt-auto">
+            <p className="text-3xl font-semibold leading-tight">
+              Business management for Dubai companies
+            </p>
+            <p className="mt-3 text-sm text-white/75">
+              Contacts, companies, deals and tasks in one place, in AED.
+            </p>
+          </div>
           <div className="relative z-20 flex items-center text-lg font-medium">
             <img className="h-6 mr-2" src={darkModeLogo} alt={title} />
             {title}
@@ -104,6 +118,9 @@ export const LoginPage = (props: { redirectTo?: string }) => {
               <h1 className="text-2xl font-semibold tracking-tight">
                 {translate("ra.auth.sign_in")}
               </h1>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Sign in to {title}
+              </p>
             </div>
             {disableEmailPasswordAuthentication ? null : (
               <Form className="space-y-8" onSubmit={handleSubmit}>
@@ -137,16 +154,6 @@ export const LoginPage = (props: { redirectTo?: string }) => {
                 })}
               </SSOAuthButton>
             ) : null}
-            {disableEmailPasswordAuthentication ? null : (
-              <Link
-                to={"/forgot-password"}
-                className="block text-sm text-center hover:underline"
-              >
-                {translate("ra-supabase.auth.forgot_password", {
-                  _: "Forgot password?",
-                })}
-              </Link>
-            )}
           </div>
         </div>
       </div>

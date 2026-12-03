@@ -147,9 +147,9 @@ const preserveAttachmentMimeType = <
 
 export const createDataProvider = ({
   db = loadDb() ?? generateData(),
-  latency = 300,
+  latency = 0,
   authProvider,
-  silent = false,
+  silent = true,
 }: CreateFakeRestDataProviderOptions = {}): CrmDataProvider => {
   const baseDataProvider = fakeRestDataProvider(db, !silent, latency);
   let taskUpdateType = TASK_DONE_NOT_CHANGED;
