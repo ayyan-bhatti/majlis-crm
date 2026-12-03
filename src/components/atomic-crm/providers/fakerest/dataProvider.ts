@@ -34,6 +34,7 @@ import {
   USER_STORAGE_KEY,
 } from "./authProvider";
 import generateData from "./dataGenerator";
+import { loadDb, withLocalPersistence } from "./persistence";
 import type { Db } from "./dataGenerator/types";
 import { withSupabaseFilterAdapter } from "./internal/supabaseAdapter";
 
@@ -145,7 +146,7 @@ const preserveAttachmentMimeType = <
 });
 
 export const createDataProvider = ({
-  db = generateData(),
+  db = loadDb() ?? generateData(),
   latency = 300,
   authProvider,
   silent = false,
@@ -700,7 +701,11 @@ export const createDataProvider = ({
     ],
   ) as CrmDataProvider;
 
-  return dataProvider;
+  return withLocalPersistence(
+    dataProvider,
+    baseDataProvider,
+    Object.keys(db),
+  );
 };
 
 export const dataProvider = createDataProvider();
